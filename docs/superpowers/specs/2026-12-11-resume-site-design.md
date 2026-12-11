@@ -1,6 +1,6 @@
 # Site do currículo de André Padial: design
 
-Data: 2026-12-11. Status: aguardando aprovação.
+Data: 2026-12-11. Status: aprovado pelo André em 2026-12-11.
 
 ## Intenção
 Substituir o site de CV de 2021 (template antigo) por um site moderno, limpo e rápido, que um recrutador entenda em poucos segundos e que passe nos filtros de triagem. Público: recrutadores de bancos e fintechs brasileiras e de empresas internacionais.
@@ -49,7 +49,7 @@ Substituir o site de CV de 2021 (template antigo) por um site moderno, limpo e r
 ## Fica a cargo de quem constrói
 Paleta, tipografia, microanimações, ícones de bandeira (SVG próprio), nomes de arquivos, estrutura de pastas, regras de acessibilidade (contraste AA, foco visível, `prefers-reduced-motion`).
 
-## Pendências do André
-- PDF para download: o PDF atual contém telefone e e-mail em texto. Publicar assim, ou gerar uma versão sem telefone?
-- Foto: usar foto no hero? Se sim, qual arquivo.
-- Revisão da tradução PT: escrita por Claude a partir do CV em inglês, precisa da sua leitura.
+## Respostas do André às pendências
+- PDF para download: publicar o PDF atual como está (contém telefone e e-mail; o André aceitou). O telefone continua fora do HTML.
+- Foto: usar a foto enviada no chat (retrato, fundo de escritório) no hero; será otimizada (WebP/JPEG, recortada em quadrado).
+- Tradução PT: aprovada para seguir; Claude escreve a partir do CV em inglês e o André revisa no site publicado.
