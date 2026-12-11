@@ -109,3 +109,28 @@ if ('IntersectionObserver' in window) {
     if (sec) spy.observe(sec);
   }
 }
+
+/* Experiência: abrir e fechar todos os empregos de uma vez */
+const toggleJobs = $('#toggle-jobs');
+const jobs = $$('details.job');
+function syncToggle() {
+  const allOpen = jobs.every((j) => j.open);
+  const [open, close] = $$('span', toggleJobs);
+  open.hidden = allOpen;
+  close.hidden = !allOpen;
+}
+toggleJobs?.addEventListener('click', () => {
+  const next = !jobs.every((j) => j.open);
+  for (const j of jobs) j.open = next;
+  syncToggle();
+});
+for (const j of jobs) j.addEventListener('toggle', syncToggle);
+syncToggle();
+
+/* Faixa da carreira: ao tocar num trecho, abre o emprego correspondente */
+for (const a of $$('.career-strip a')) {
+  a.addEventListener('click', () => {
+    const job = document.getElementById(a.getAttribute('href').slice(1));
+    if (job) job.open = true;
+  });
+}

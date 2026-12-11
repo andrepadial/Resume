@@ -172,3 +172,37 @@ section + section { border-top: 1px solid var(--line); }
   .job:not([open]) > :not(summary) { display: block; }
   body { background: #fff; color: #000; }
 }
+
+/* Cabeçalho: CV sempre à mão e progresso da leitura */
+.btn.small { min-height: 40px; padding: 0 16px; font-size: .95rem; }
+.header-cv { display: none; min-height: 40px; padding: 0 16px; font-size: .95rem; }
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--seal); transform-origin: left; transform: scaleX(0); }
+@supports (animation-timeline: scroll()) {
+  .progress { animation: read linear both; animation-timeline: scroll(root block); }
+  @keyframes read { to { transform: scaleX(1); } }
+}
+@media (min-width: 640px) { .header-cv { display: inline-flex; } }
+
+/* Experiência: cabeçalho com controle e faixa proporcional da carreira */
+.exp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.exp-head .btn { align-self: center; }
+.career-strip { list-style: none; margin: 8px 0 36px; padding: 0; display: flex; gap: 3px; }
+.career-strip li { flex: var(--m) 1 0; min-width: 0; }
+.career-strip a { display: grid; align-content: space-between; gap: 6px; height: 92px; padding: 10px 8px; border-radius: 6px; background: var(--ink); color: var(--paper); text-decoration: none; overflow: hidden; transition: background .2s, transform .2s; }
+.career-strip li:nth-child(even) a { background: color-mix(in srgb, var(--ink) 78%, var(--accent)); }
+.career-strip a:hover, .career-strip a:focus-visible { background: var(--accent); color: var(--on-accent); transform: translateY(-3px); }
+.career-strip li:last-child a { background: var(--seal); color: var(--on-seal); }
+.cs-name { font-family: var(--display); font-weight: 720; font-size: .95rem; line-height: 1.1; letter-spacing: -.01em; overflow: hidden; text-overflow: clip; white-space: nowrap; }
+.cs-years { font-size: .8rem; opacity: .8; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+@media (max-width: 639px) {
+  .career-strip a { height: 56px; padding: 8px 4px; }
+  .cs-name, .cs-years { display: none; }
+  .career-strip li:nth-child(1) .cs-name, .career-strip li:nth-child(5) .cs-name { display: block; font-size: .8rem; }
+}
+
+/* Rosácea desenhada ao carregar */
+#rosette-curve { stroke-dasharray: 1; stroke-dashoffset: 0; animation: engrave 2.6s cubic-bezier(.45,.05,.2,1) both; }
+@keyframes engrave { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.career-strip .narrow a { display: flex; align-items: center; justify-content: center; padding: 8px 2px; }
+.career-strip .narrow .cs-years { display: none; }
+.career-strip .narrow .cs-name { writing-mode: vertical-rl; transform: rotate(180deg); font-size: .9rem; }

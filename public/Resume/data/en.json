@@ -104,5 +104,9 @@
   "aria.theme": "Toggle light and dark theme",
   "aria.nav": "Main navigation",
   "skills.more": "More skills: soft skills, messaging, tools, methods and vendors",
-  "cert.verify": "Verify certificates:"
+  "cert.verify": "Verify certificates:",
+  "career.aria": "Career timeline, 2010 to present, sized by time at each company",
+  "exp.open": "Expand all",
+  "exp.close": "Collapse all",
+  "ui.cv.short": "CV"
 }
