@@ -1,4 +1,5 @@
 import { pickInitialLang, getStoredLang, setLang } from './i18n.js';
+import { decorateMetrics } from './metrics.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -18,6 +19,7 @@ function markLang(lang) {
 async function applyLang(lang) {
   try {
     await setLang(lang);
+    decorateMetrics();
     markLang(lang);
   } catch (err) {
     console.error(err);
@@ -26,6 +28,7 @@ async function applyLang(lang) {
 for (const b of $$('[data-lang]')) b.addEventListener('click', () => applyLang(b.dataset.lang));
 const initial = pickInitialLang(getStoredLang(), navigator.language);
 if (initial !== 'en') applyLang(initial);
+else decorateMetrics();
 
 /* Tema */
 const root = document.documentElement;
@@ -90,3 +93,19 @@ if (!reduced && 'IntersectionObserver' in window) {
 /* Contato: o e-mail só aparece depois do clique */
 import { revealEmail } from './contact.js';
 $('#reveal-email')?.addEventListener('click', (e) => revealEmail(e.currentTarget));
+
+/* Menu: destaca a seção que está na tela */
+if ('IntersectionObserver' in window) {
+  const links = new Map($$('a[href^="#"]', nav).map((a) => [a.getAttribute('href').slice(1), a]));
+  const spy = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      for (const [id, a] of links) a.toggleAttribute('aria-current', id === entry.target.id);
+      for (const [id, a] of links) if (id === entry.target.id) a.setAttribute('aria-current', 'true');
+    }
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  for (const id of links.keys()) {
+    const sec = document.getElementById(id);
+    if (sec) spy.observe(sec);
+  }
+}
