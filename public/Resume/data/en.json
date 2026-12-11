@@ -1,4 +1,11 @@
 {
+  "skip": "Skip to content",
+  "nav.about": "About",
+  "nav.highlights": "Highlights",
+  "nav.experience": "Experience",
+  "nav.skills": "Skills",
+  "nav.education": "Education",
+  "nav.contact": "Contact",
   "hero.title": "Core Banking Specialist | Senior .NET Engineer | Cloud Migration & Digital Banking Transformation Lead",
   "hero.location": "São Caetano do Sul, Brazil",
   "hero.summary": "I lead core banking cloud migrations and build regulatory and digital banking solutions: PIX, Open Finance, Anti-Money Laundering, Know Your Customer and Central Bank Resolution 4966.",
@@ -88,5 +95,8 @@
   "lang.2": "English: advanced",
   "lang.3": "Spanish: intermediate",
   "contact.h": "Let's talk",
-  "contact.lead": "Open to conversations about core banking, cloud migration and digital banking transformation."
+  "contact.lead": "Open to conversations about core banking, cloud migration and digital banking transformation.",
+  "aria.menu": "Menu",
+  "aria.theme": "Toggle light and dark theme",
+  "aria.nav": "Main navigation"
 }

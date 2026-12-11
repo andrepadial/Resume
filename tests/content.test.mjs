@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { read, walk, i18nElements } from './helpers.mjs';
+import { read, walk, i18nElements, html } from './helpers.mjs';
 
 const en = () => JSON.parse(read('data/en.json'));
 const pt = () => JSON.parse(read('data/pt.json'));
@@ -25,7 +25,7 @@ test('todo data-i18n do HTML existe em en.json com texto idêntico ao do HTML', 
 });
 
 test('toda chave de en.json é usada no HTML', () => {
-  const used = new Set(i18nElements().map((e) => e.key));
+  const used = new Set([...i18nElements().map((e) => e.key), ...[...html().matchAll(/data-i18n-aria="([^"]+)"/g)].map((m) => m[1])]);
   for (const k of Object.keys(en())) assert.ok(used.has(k), `chave sem uso: ${k}`);
 });
 

@@ -1,4 +1,11 @@
 {
+  "skip": "Pular para o conteúdo",
+  "nav.about": "Sobre",
+  "nav.highlights": "Destaques",
+  "nav.experience": "Experiência",
+  "nav.skills": "Competências",
+  "nav.education": "Formação",
+  "nav.contact": "Contato",
   "hero.title": "Especialista em Core Banking | Engenheiro .NET Sênior | Líder de Migração para Cloud e Transformação Bancária Digital",
   "hero.location": "São Caetano do Sul, Brasil",
   "hero.summary": "Lidero migrações de core banking para a nuvem e construo soluções regulatórias e de banco digital: PIX, Open Finance, Prevenção à Lavagem de Dinheiro, Conheça seu Cliente e Resolução 4966 do Banco Central.",
@@ -88,5 +95,8 @@
   "lang.2": "Inglês: avançado",
   "lang.3": "Espanhol: intermediário",
   "contact.h": "Vamos conversar",
-  "contact.lead": "Aberto a conversas sobre core banking, migração para nuvem e transformação bancária digital."
+  "contact.lead": "Aberto a conversas sobre core banking, migração para nuvem e transformação bancária digital.",
+  "aria.menu": "Menu",
+  "aria.theme": "Alternar tema claro e escuro",
+  "aria.nav": "Navegação principal"
 }

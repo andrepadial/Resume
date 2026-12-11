@@ -1,10 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
-  <title>André Padial</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>André Padial | Core Banking Specialist</title>
+  <script>
+    document.documentElement.classList.remove('no-js');
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/main.js"></script>
 </head>
 <body>
+  <a class="skip" href="#conteudo" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#about">André <span>Padial</span></a>
+      <nav class="site-nav" id="site-nav" data-i18n-aria="aria.nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#highlights" data-i18n="nav.highlights">Highlights</a></li>
+          <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+          <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a href="#education" data-i18n="nav.education">Education</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="actions">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="pt" aria-pressed="false" aria-label="Português"><img src="./assets/flags/br.svg" alt="" width="26" height="19"></button>
+          <button type="button" data-lang="en" aria-pressed="true" aria-label="English"><img src="./assets/flags/us.svg" alt="" width="26" height="19"></button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle" data-i18n-aria="aria.theme" aria-label="Toggle light and dark theme"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+        <button type="button" class="icon-btn" id="menu-toggle" aria-controls="site-nav" aria-expanded="false" data-i18n-aria="aria.menu" aria-label="Menu"><span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span></button>
+      </div>
+    </div>
+  </header>
   <main id="conteudo">
     <section id="about" class="hero">
       <h1>André Padial</h1>
