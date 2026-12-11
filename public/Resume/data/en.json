@@ -98,7 +98,7 @@
   "contact.h": "Let's talk",
   "contact.lead": "Open to conversations about core banking, cloud migration and digital banking transformation.",
   "contact.linkedin": "LinkedIn",
-  "contact.email": "Show e-mail",
+  "contact.email": "E-mail",
   "footer": "© André Padial. All rights reserved.",
   "aria.menu": "Menu",
   "aria.theme": "Toggle light and dark theme",
@@ -109,5 +109,6 @@
   "exp.open": "Expand all",
   "exp.close": "Collapse all",
   "ui.cv.short": "CV",
-  "contact.whatsapp": "Show WhatsApp"
+  "contact.whatsapp": "WhatsApp",
+  "contact.cv": "Résumé (PDF)"
 }

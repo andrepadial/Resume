@@ -98,7 +98,7 @@
   "contact.h": "Vamos conversar",
   "contact.lead": "Aberto a conversas sobre core banking, migração para nuvem e transformação bancária digital.",
   "contact.linkedin": "LinkedIn",
-  "contact.email": "Mostrar e-mail",
+  "contact.email": "E-mail",
   "footer": "© André Padial. Todos os direitos reservados.",
   "aria.menu": "Menu",
   "aria.theme": "Alternar tema claro e escuro",
@@ -109,5 +109,6 @@
   "exp.open": "Abrir tudo",
   "exp.close": "Fechar tudo",
   "ui.cv.short": "CV",
-  "contact.whatsapp": "Mostrar WhatsApp"
+  "contact.whatsapp": "WhatsApp",
+  "contact.cv": "Currículo (PDF)"
 }

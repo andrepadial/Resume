@@ -59,3 +59,20 @@ test('o rótulo do WhatsApp existe nos dois idiomas', () => {
     assert.ok(d['contact.whatsapp'], lang);
   }
 });
+
+const contact = page.match(/<div class="contact-actions">[\s\S]*?<\/div>/)?.[0] ?? '';
+
+test('o contato usa ícones com legenda: LinkedIn, e-mail, WhatsApp e CV, nessa ordem', () => {
+  const items = [...contact.matchAll(/<(?:a|button)[^>]*class="contact-icon"[^>]*>([\s\S]*?)<\/(?:a|button)>/g)];
+  assert.equal(items.length, 4);
+  const icons = items.map((m) => m[1].match(/data-icon="([a-z-]+)"/)?.[1]);
+  assert.deepEqual(icons, ['linkedin', 'envelope', 'whatsapp', 'file-arrow-down']);
+  for (const [, inner] of items) {
+    assert.match(inner, /<svg[^>]*aria-hidden="true"/);
+    assert.match(inner, /<span class="ci-label" data-i18n="[a-z.]+">/);
+  }
+});
+
+test('a licença dos ícones de terceiros está creditada', () => {
+  assert.match(page, /Font Awesome Free[^>]*CC BY 4\.0/);
+});
