@@ -6,6 +6,7 @@
   "nav.skills": "Skills",
   "nav.education": "Education",
   "nav.contact": "Contact",
+  "ui.download": "Download CV (PDF)",
   "hero.title": "Core Banking Specialist | Senior .NET Engineer | Cloud Migration & Digital Banking Transformation Lead",
   "hero.location": "São Caetano do Sul, Brazil",
   "hero.summary": "I lead core banking cloud migrations and build regulatory and digital banking solutions: PIX, Open Finance, Anti-Money Laundering, Know Your Customer and Central Bank Resolution 4966.",
@@ -96,6 +97,9 @@
   "lang.3": "Spanish: intermediate",
   "contact.h": "Let's talk",
   "contact.lead": "Open to conversations about core banking, cloud migration and digital banking transformation.",
+  "contact.linkedin": "LinkedIn",
+  "contact.email": "Show e-mail",
+  "footer": "© André Padial. All rights reserved.",
   "aria.menu": "Menu",
   "aria.theme": "Toggle light and dark theme",
   "aria.nav": "Main navigation"

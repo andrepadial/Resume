@@ -6,6 +6,7 @@
   "nav.skills": "Competências",
   "nav.education": "Formação",
   "nav.contact": "Contato",
+  "ui.download": "Baixar CV (PDF)",
   "hero.title": "Especialista em Core Banking | Engenheiro .NET Sênior | Líder de Migração para Cloud e Transformação Bancária Digital",
   "hero.location": "São Caetano do Sul, Brasil",
   "hero.summary": "Lidero migrações de core banking para a nuvem e construo soluções regulatórias e de banco digital: PIX, Open Finance, Prevenção à Lavagem de Dinheiro, Conheça seu Cliente e Resolução 4966 do Banco Central.",
@@ -96,6 +97,9 @@
   "lang.3": "Espanhol: intermediário",
   "contact.h": "Vamos conversar",
   "contact.lead": "Aberto a conversas sobre core banking, migração para nuvem e transformação bancária digital.",
+  "contact.linkedin": "LinkedIn",
+  "contact.email": "Mostrar e-mail",
+  "footer": "© André Padial. Todos os direitos reservados.",
   "aria.menu": "Menu",
   "aria.theme": "Alternar tema claro e escuro",
   "aria.nav": "Navegação principal"

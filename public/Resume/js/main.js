@@ -86,3 +86,7 @@ if (!reduced && 'IntersectionObserver' in window) {
     io.observe(sec);
   }
 }
+
+/* Contato: o e-mail só aparece depois do clique */
+import { revealEmail } from './contact.js';
+$('#reveal-email')?.addEventListener('click', (e) => revealEmail(e.currentTarget));
