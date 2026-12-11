@@ -16,9 +16,19 @@ test('cada entrada aponta para um emprego que existe na página', () => {
   }
 });
 
-test('a largura de cada trecho é proporcional aos meses de cada emprego', () => {
-  const weights = [...strip.matchAll(/--m:(\d+)/g)].map((m) => Number(m[1]));
-  assert.deepEqual(weights, [84, 12, 22, 12, 37, 27, 6]);
+test('cada barra fica na posição real do emprego (início e duração em meses desde 01/2010)', () => {
+  const rows = [...strip.matchAll(/--s:(\d+);--d:(\d+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.deepEqual(rows, [[4, 84], [87, 13], [100, 22], [121, 13], [133, 38], [170, 28], [197, 7]]);
+});
+
+test('toda entrada mostra o período completo, com mês e ano de início e fim', () => {
+  const dates = [...strip.matchAll(/<span class="cs-dates">([\s\S]*?)<\/span><\/span>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+  assert.equal(dates.length, 7);
+  for (const d of dates) assert.match(d, /^\d{2}\/\d{4} – (\d{2}\/\d{4}|Present)$/);
+});
+
+test('o eixo de anos existe e é decorativo', () => {
+  assert.match(page, /<div class="career-axis" aria-hidden="true">[\s\S]*2010[\s\S]*2026/);
 });
 
 test('há botão de baixar o CV no cabeçalho e controle de abrir e fechar tudo', () => {
