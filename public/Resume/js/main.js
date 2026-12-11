@@ -91,8 +91,9 @@ if (!reduced && 'IntersectionObserver' in window) {
 }
 
 /* Contato: o e-mail só aparece depois do clique */
-import { revealEmail } from './contact.js';
+import { revealEmail, revealWhatsApp } from './contact.js';
 $('#reveal-email')?.addEventListener('click', (e) => revealEmail(e.currentTarget));
+$('#reveal-whatsapp')?.addEventListener('click', (e) => revealWhatsApp(e.currentTarget));
 
 /* Menu: destaca a seção que está na tela */
 if ('IntersectionObserver' in window) {

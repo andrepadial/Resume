@@ -108,5 +108,6 @@
   "career.aria": "Career timeline, 2010 to present, sized by time at each company",
   "exp.open": "Expand all",
   "exp.close": "Collapse all",
-  "ui.cv.short": "CV"
+  "ui.cv.short": "CV",
+  "contact.whatsapp": "Show WhatsApp"
 }

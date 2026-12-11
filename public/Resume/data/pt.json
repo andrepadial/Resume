@@ -108,5 +108,6 @@
   "career.aria": "Linha do tempo da carreira, de 2010 até hoje, com largura proporcional ao tempo em cada empresa",
   "exp.open": "Abrir tudo",
   "exp.close": "Fechar tudo",
-  "ui.cv.short": "CV"
+  "ui.cv.short": "CV",
+  "contact.whatsapp": "Mostrar WhatsApp"
 }
