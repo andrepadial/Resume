@@ -61,6 +61,7 @@ section { max-width: var(--max); margin: 0 auto; padding: 56px 16px; }
 .hero-title { font-size: clamp(1rem, .9rem + .6vw, 1.25rem); color: var(--accent); font-weight: 700; margin: 0 0 .6em; }
 .hero-location { color: var(--muted); margin: 0 0 1em; }
 .hero-summary { font-size: 1.1rem; max-width: 60ch; }
+.hero-pic { justify-self: start; }
 .hero-photo { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; border: 4px solid var(--surface); box-shadow: var(--shadow); outline: 3px solid var(--accent); outline-offset: 3px; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 .stats { list-style: none; padding: 0; margin: 28px 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -111,8 +112,12 @@ section { max-width: var(--max); margin: 0 auto; padding: 56px 16px; }
   .job-period { grid-column: 2; grid-row: 1; }
 }
 @media (min-width: 900px) {
-  .hero { grid-template-columns: 1fr auto; }
-  .hero-photo { width: 260px; height: 260px; order: 2; }
+  .hero { grid-template-columns: 1fr auto; grid-template-areas: "text pic" "stats stats" "cta cta"; }
+  .hero-text { grid-area: text; }
+  .hero-pic { grid-area: pic; justify-self: end; }
+  .stats { grid-area: stats; margin: 0; }
+  .hero-cta { grid-area: cta; }
+  .hero-photo { width: 260px; height: 260px; }
   #menu-toggle { display: none; }
   .site-nav { display: block; position: static; background: none; border: 0; box-shadow: none; padding: 0; }
   .site-nav ul { display: flex; gap: 4px; }

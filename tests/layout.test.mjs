@@ -49,3 +49,23 @@ test('o CSS respeita movimento reduzido, foco visível e tem os dois temas', () 
 test('o CSS evita rolagem horizontal', () => {
   assert.match(read('css/styles.css'), /overflow-x:\s*clip|overflow-x:\s*hidden/);
 });
+
+test('a experiência tem 7 cargos expansíveis e os 2 mais recentes abertos', () => {
+  assert.equal((page.match(/<details class="job"/g) || []).length, 7);
+  assert.equal((page.match(/<details class="job"[^>]*\sopen/g) || []).length, 2);
+});
+
+test('os 4 contadores têm os alvos do CV e já trazem o valor final no HTML', () => {
+  const found = [...page.matchAll(/<span class="counter" data-target="(\d+)" data-suffix="([^"]*)">([^<]*)<\/span>/g)].map((m) => [m[1], m[3]]);
+  assert.deepEqual(found, [['100', '100+'], ['150', '150+'], ['1', '1M+'], ['99', '99%+']]);
+});
+
+test('a foto usa picture com webp e jpg, alt e dimensões', () => {
+  assert.match(page, /<picture[^>]*>[\s\S]*srcset="\.\/assets\/img\/andre\.webp"[\s\S]*<img[^>]*src="\.\/assets\/img\/andre\.jpg"[^>]*alt="André Padial"[^>]*width="\d+"[^>]*height="\d+"/);
+});
+
+test('os arquivos da foto existem e são leves', async () => {
+  const { statSync } = await import('node:fs');
+  const { ROOT } = await import('./helpers.mjs');
+  for (const f of ['andre.webp', 'andre.jpg']) assert.ok(statSync(ROOT + 'assets/img/' + f).size < 120_000, f);
+});

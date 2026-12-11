@@ -53,3 +53,36 @@ for (const a of $$('a', nav)) a.addEventListener('click', () => setMenu(false));
 document.addEventListener('click', (e) => {
   if (toggle.getAttribute('aria-expanded') === 'true' && !nav.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
 });
+
+/* Contadores e revelação ao rolar */
+import { formatCounter } from './counter.js';
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function animateCounter(el) {
+  const target = Number(el.dataset.target);
+  const suffix = el.dataset.suffix ?? '';
+  const start = performance.now();
+  const duration = 1200;
+  const tick = (now) => {
+    const progress = (now - start) / duration;
+    el.textContent = formatCounter(target, suffix, 1 - Math.pow(1 - Math.min(progress, 1), 3));
+    if (progress < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+if (!reduced && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('visible');
+      for (const c of $$('.counter', entry.target)) animateCounter(c);
+      io.unobserve(entry.target);
+    }
+  }, { threshold: 0.15 });
+  for (const sec of $$('main > section')) {
+    sec.classList.add('reveal');
+    io.observe(sec);
+  }
+}
