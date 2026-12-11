@@ -103,5 +103,6 @@
   "aria.menu": "Menu",
   "aria.theme": "Toggle light and dark theme",
   "aria.nav": "Main navigation",
-  "skills.more": "More skills: soft skills, messaging, tools, methods and vendors"
+  "skills.more": "More skills: soft skills, messaging, tools, methods and vendors",
+  "cert.verify": "Verify certificates:"
 }
