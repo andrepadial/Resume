@@ -137,3 +137,7 @@ section { max-width: var(--max); margin: 0 auto; padding: 56px 16px; }
   main { padding-top: 0; }
   .reveal { opacity: 1; transform: none; }
 }
+
+.more-skills { margin-top: 8px; }
+.more-skills > summary { cursor: pointer; font-weight: 600; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; }
+.more-skills > summary:focus-visible { outline: 2px solid var(--accent, currentColor); outline-offset: 2px; }
